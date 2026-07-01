@@ -8,6 +8,7 @@ import {
 } from "remotion";
 import { theme } from "../lib/theme";
 import { riseIn } from "../lib/anim";
+import { useLayout } from "../lib/layout";
 
 const stats = [
   { value: 50, suffix: "+", label: "Languages" },
@@ -42,6 +43,7 @@ const Counter: React.FC<{
 export const StatsScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const { vertical } = useLayout();
   const heading = riseIn(frame, fps, 4, 30);
 
   return (
@@ -70,9 +72,11 @@ export const StatsScene: React.FC = () => {
 
       <div
         style={{
-          display: "flex",
-          gap: 40,
+          display: vertical ? "grid" : "flex",
+          gridTemplateColumns: vertical ? "repeat(2, 1fr)" : undefined,
+          gap: vertical ? 28 : 40,
           marginTop: 30,
+          width: vertical ? 940 : undefined,
         }}
       >
         {stats.map((st, i) => {
@@ -85,7 +89,7 @@ export const StatsScene: React.FC = () => {
             <div
               key={st.label}
               style={{
-                width: 300,
+                width: vertical ? "auto" : 300,
                 padding: "44px 20px",
                 borderRadius: 28,
                 background: theme.colors.card,

@@ -9,11 +9,13 @@ import {
 import { theme } from "../lib/theme";
 import { Logo } from "../components/Logo";
 import { riseIn } from "../lib/anim";
+import { useLayout } from "../lib/layout";
 
 // Scene 6 — call to action + wordmark + domain.
 export const OutroScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const { vertical } = useLayout();
 
   const cta = riseIn(frame, fps, 34, 26);
   const domain = riseIn(frame, fps, 46, 22);
@@ -39,14 +41,14 @@ export const OutroScene: React.FC = () => {
         }}
       />
 
-      <Logo size={130} delay={2} />
+      <Logo size={vertical ? 112 : 130} delay={2} />
 
       <div
         style={{
-          marginTop: 54,
+          marginTop: vertical ? 46 : 54,
           fontFamily: theme.fonts.heading,
           fontWeight: 700,
-          fontSize: 52,
+          fontSize: vertical ? 46 : 52,
           color: theme.colors.text,
           textAlign: "center",
           opacity: cta.opacity,

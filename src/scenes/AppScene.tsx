@@ -10,12 +10,13 @@ import {
 import { theme } from "../lib/theme";
 import { Phone, ChatBubble } from "../components/Phone";
 import { riseIn } from "../lib/anim";
+import { useLayout } from "../lib/layout";
 
 const messages = [
-  { from: "ai" as const, text: "¡Hola! ¿Listo para practicar? 🌮", sub: "Ready to practice?", at: 10 },
-  { from: "me" as const, text: "Sí, quiero pedir comida.", sub: "Yes, I want to order food.", at: 40 },
-  { from: "ai" as const, text: "¡Perfecto! Try: “Una mesa para dos, por favor.”", sub: "A table for two, please.", at: 70 },
-  { from: "me" as const, text: "Una mesa para dos, por favor 🎉", at: 105 },
+  { from: "ai" as const, text: "¡Hola! ¿Listo para practicar? 🌮", sub: "Ready to practice?", at: 4 },
+  { from: "me" as const, text: "Sí, quiero pedir comida.", sub: "Yes, I want to order food.", at: 26 },
+  { from: "ai" as const, text: "¡Perfecto! Try: “Una mesa para dos, por favor.”", sub: "A table for two, please.", at: 48 },
+  { from: "me" as const, text: "Una mesa para dos, por favor 🎉", at: 78 },
 ];
 
 // Animated typing indicator dots.
@@ -82,6 +83,7 @@ const AnimatedBubble: React.FC<{
 export const AppScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const { vertical } = useLayout();
 
   const phoneS = spring({ frame, fps, config: { damping: 18, stiffness: 90, mass: 1.1 } });
   const heading = riseIn(frame, fps, 16, 40);
@@ -91,12 +93,13 @@ export const AppScene: React.FC = () => {
       style={{
         justifyContent: "center",
         alignItems: "center",
-        flexDirection: "row",
-        gap: 90,
+        flexDirection: vertical ? "column" : "row",
+        gap: vertical ? 36 : 90,
+        padding: vertical ? "0 60px" : 0,
       }}
     >
-      {/* Left copy */}
-      <div style={{ width: 560 }}>
+      {/* Copy block */}
+      <div style={{ width: vertical ? 900 : 560, textAlign: vertical ? "center" : "left" }}>
         <div
           style={{
             fontFamily: theme.fonts.body,
@@ -115,7 +118,7 @@ export const AppScene: React.FC = () => {
           style={{
             fontFamily: theme.fonts.heading,
             fontWeight: 700,
-            fontSize: 58,
+            fontSize: vertical ? 50 : 58,
             color: theme.colors.text,
             lineHeight: 1.08,
             marginTop: 16,
@@ -125,23 +128,25 @@ export const AppScene: React.FC = () => {
         >
           Chat with an AI tutor that never judges
         </div>
-        <div
-          style={{
-            fontFamily: theme.fonts.body,
-            fontWeight: 500,
-            fontSize: 26,
-            color: theme.colors.textDim,
-            lineHeight: 1.5,
-            marginTop: 24,
-            opacity: interpolate(frame, [40, 70], [0, 1], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            }),
-          }}
-        >
-          Practice speaking from day one. Get instant corrections,
-          translations, and gentle nudges — all at your own pace.
-        </div>
+        {!vertical && (
+          <div
+            style={{
+              fontFamily: theme.fonts.body,
+              fontWeight: 500,
+              fontSize: 26,
+              color: theme.colors.textDim,
+              lineHeight: 1.5,
+              marginTop: 24,
+              opacity: interpolate(frame, [40, 70], [0, 1], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              }),
+            }}
+          >
+            Practice speaking from day one. Get instant corrections,
+            translations, and gentle nudges — all at your own pace.
+          </div>
+        )}
       </div>
 
       {/* Phone */}
@@ -155,7 +160,7 @@ export const AppScene: React.FC = () => {
           opacity: phoneS,
         }}
       >
-        <Phone width={400}>
+        <Phone width={vertical ? 440 : 400}>
           <div
             style={{
               height: "100%",
@@ -226,7 +231,7 @@ export const AppScene: React.FC = () => {
                   <AnimatedBubble m={m} />
                 </Sequence>
               ))}
-              <Sequence from={92} durationInFrames={13} layout="none">
+              <Sequence from={64} durationInFrames={14} layout="none">
                 <Typing />
               </Sequence>
             </div>

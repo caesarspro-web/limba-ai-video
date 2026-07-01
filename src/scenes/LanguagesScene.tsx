@@ -8,16 +8,18 @@ import {
 } from "remotion";
 import { theme, languages } from "../lib/theme";
 import { riseIn } from "../lib/anim";
+import { useLayout } from "../lib/layout";
 
 // Scene 2 — "Hello" cycles through languages in a big centered word, with
 // an orbiting ring of flag chips. Communicates breadth of coverage.
 export const LanguagesScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const { vertical } = useLayout();
 
   const heading = riseIn(frame, fps, 4, 30);
 
-  const per = 22; // frames per language
+  const per = 18; // frames per language
   const idx = Math.floor(frame / per) % languages.length;
   const local = frame % per;
   const active = languages[idx];
@@ -30,20 +32,22 @@ export const LanguagesScene: React.FC = () => {
   const wordScale = interpolate(wordIn, [0, 1], [0.7, 1]);
   const wordOpacity = interpolate(local, [0, 4, per - 4, per], [0, 1, 1, 0.2]);
 
-  const ringR = 360;
+  const ringR = vertical ? 330 : 360;
+  const ringYScale = vertical ? 1.15 : 0.62;
 
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
       <div
         style={{
           position: "absolute",
-          top: 150,
+          top: vertical ? 260 : 150,
           fontFamily: theme.fonts.body,
           fontWeight: 600,
-          fontSize: 26,
+          fontSize: vertical ? 24 : 26,
           letterSpacing: 4,
           textTransform: "uppercase",
           color: theme.colors.brandC,
+          textAlign: "center",
           opacity: heading.opacity,
           transform: `translateY(${heading.translateY}px)`,
         }}
@@ -62,7 +66,7 @@ export const LanguagesScene: React.FC = () => {
         {languages.map((l, i) => {
           const a = (i / languages.length) * Math.PI * 2 + frame / 120;
           const x = Math.cos(a) * ringR;
-          const y = Math.sin(a) * ringR * 0.62;
+          const y = Math.sin(a) * ringR * ringYScale;
           const isActive = i === idx;
           const s = spring({ frame: frame - i * 3, fps, config: { damping: 200 } });
           return (
@@ -112,7 +116,7 @@ export const LanguagesScene: React.FC = () => {
           style={{
             fontFamily: theme.fonts.heading,
             fontWeight: 800,
-            fontSize: 130,
+            fontSize: vertical ? 104 : 130,
             background: theme.brandGradient,
             WebkitBackgroundClip: "text",
             backgroundClip: "text",

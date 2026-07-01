@@ -10,12 +10,14 @@ import {
 import { theme } from "../lib/theme";
 import { Logo } from "../components/Logo";
 import { riseIn } from "../lib/anim";
+import { useLayout } from "../lib/layout";
 
 // Scene 1 — brand reveal. Logo draws in, tagline rises, then everything
 // gently lifts up to hand off to the next scene.
 export const IntroScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
+  const { vertical } = useLayout();
 
   const tag = riseIn(frame, fps, 30, 30);
   const sub = riseIn(frame, fps, 42, 24);
@@ -56,20 +58,21 @@ export const IntroScene: React.FC = () => {
           opacity: glow * 0.4,
         }}
       />
-      <Logo size={150} delay={4} showDomain />
+      <Logo size={vertical ? 116 : 150} delay={4} showDomain />
 
       <div
         style={{
-          marginTop: 60,
+          marginTop: vertical ? 48 : 60,
           fontFamily: theme.fonts.heading,
           fontWeight: 700,
-          fontSize: 64,
+          fontSize: vertical ? 58 : 64,
           color: theme.colors.text,
           textAlign: "center",
           opacity: tag.opacity,
           transform: `translateY(${tag.translateY}px)`,
-          maxWidth: 1100,
+          maxWidth: vertical ? 880 : 1100,
           lineHeight: 1.1,
+          padding: vertical ? "0 40px" : 0,
         }}
       >
         Learn any language,{" "}
@@ -90,7 +93,7 @@ export const IntroScene: React.FC = () => {
           marginTop: 24,
           fontFamily: theme.fonts.body,
           fontWeight: 500,
-          fontSize: 28,
+          fontSize: vertical ? 24 : 28,
           color: theme.colors.textDim,
           textAlign: "center",
           opacity: sub.opacity,
