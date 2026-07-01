@@ -1,0 +1,25 @@
+{
+  "name": "limba-ai-video",
+  "version": "1.0.0",
+  "description": "Promotional video for limba.ai built with Remotion",
+  "scripts": {
+    "start": "remotion studio",
+    "build": "remotion render LimbaPromo out/limba-promo.mp4",
+    "upgrade": "remotion upgrade"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/poppins": "^5.2.7",
+    "@remotion/google-fonts": "4.0.402",
+    "@remotion/shapes": "4.0.402",
+    "@remotion/transitions": "^4.0.402",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.402"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.402",
+    "@types/react": "19.0.0",
+    "typescript": "5.5.4"
+  }
+}
