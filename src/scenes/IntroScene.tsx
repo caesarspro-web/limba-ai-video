@@ -53,7 +53,7 @@ export const IntroScene: React.FC = () => {
           width: 700,
           height: 700,
           borderRadius: "50%",
-          background: theme.colors.brandB,
+          background: theme.colors.magenta,
           filter: "blur(140px)",
           opacity: glow * 0.4,
         }}
@@ -75,7 +75,7 @@ export const IntroScene: React.FC = () => {
           padding: vertical ? "0 40px" : 0,
         }}
       >
-        Learn any language,{" "}
+        One selfie.{" "}
         <span
           style={{
             background: theme.brandGradient,
@@ -84,7 +84,7 @@ export const IntroScene: React.FC = () => {
             color: "transparent",
           }}
         >
-          powered by AI
+          1,500+ styles.
         </span>
       </div>
 
@@ -100,7 +100,7 @@ export const IntroScene: React.FC = () => {
           transform: `translateY(${sub.translateY}px)`,
         }}
       >
-        Your personal tutor that speaks 50+ languages
+        Cinematic AI portraits &amp; Reels in seconds
       </div>
     </AbsoluteFill>
   );

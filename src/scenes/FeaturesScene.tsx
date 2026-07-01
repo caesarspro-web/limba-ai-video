@@ -6,37 +6,18 @@ import {
   spring,
   interpolate,
 } from "remotion";
-import { theme } from "../lib/theme";
+import { theme, tools } from "../lib/theme";
 import { riseIn } from "../lib/anim";
+import { useLayout } from "../lib/layout";
 
-const features = [
-  {
-    icon: "🎙️",
-    title: "Speak & be heard",
-    body: "Real-time pronunciation feedback on every word you say.",
-  },
-  {
-    icon: "🧠",
-    title: "Adaptive lessons",
-    body: "AI builds a path around your goals, level, and interests.",
-  },
-  {
-    icon: "⚡",
-    title: "Instant corrections",
-    body: "Fix mistakes the moment you make them — no waiting.",
-  },
-  {
-    icon: "🔥",
-    title: "Daily streaks",
-    body: "Bite-sized sessions that keep you coming back.",
-  },
-];
-
-// Scene 4 — feature cards stagger in on a grid.
+// Scene — the real Limba "AI Tools": one-tap editing powers in a grid.
 export const FeaturesScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const { vertical } = useLayout();
   const heading = riseIn(frame, fps, 4, 34);
+
+  const cols = vertical ? 2 : 3;
 
   return (
     <AbsoluteFill
@@ -44,21 +25,22 @@ export const FeaturesScene: React.FC = () => {
         justifyContent: "center",
         alignItems: "center",
         flexDirection: "column",
+        padding: vertical ? "0 60px" : 0,
       }}
     >
       <div
         style={{
           fontFamily: theme.fonts.heading,
           fontWeight: 700,
-          fontSize: 60,
+          fontSize: vertical ? 50 : 60,
           color: theme.colors.text,
           textAlign: "center",
           opacity: heading.opacity,
           transform: `translateY(${heading.translateY}px)`,
-          marginBottom: 60,
+          marginBottom: vertical ? 44 : 56,
         }}
       >
-        Everything you need to{" "}
+        Powerful{" "}
         <span
           style={{
             background: theme.brandGradient,
@@ -67,40 +49,38 @@ export const FeaturesScene: React.FC = () => {
             color: "transparent",
           }}
         >
-          become fluent
-        </span>
+          one-tap
+        </span>{" "}
+        AI tools
       </div>
 
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(2, 1fr)",
-          gap: 28,
-          width: 1180,
+          gridTemplateColumns: `repeat(${cols}, 1fr)`,
+          gap: vertical ? 20 : 26,
+          width: vertical ? 940 : 1320,
         }}
       >
-        {features.map((f, i) => {
+        {tools.map((f, i) => {
           const s = spring({
-            frame: frame - 20 - i * 8,
+            frame: frame - 18 - i * 6,
             fps,
             config: { damping: 16, stiffness: 130, mass: 0.8 },
           });
-          const float = Math.sin(frame / 30 + i) * 5;
+          const float = Math.sin(frame / 30 + i) * 4;
           return (
             <div
               key={f.title}
               style={{
-                display: "flex",
-                gap: 24,
-                alignItems: "flex-start",
-                padding: 34,
-                borderRadius: 26,
+                padding: vertical ? 26 : 30,
+                borderRadius: 24,
                 background: theme.colors.card,
                 border: `1px solid ${theme.colors.cardBorder}`,
                 backdropFilter: "blur(10px)",
-                boxShadow: "0 20px 50px rgba(0,0,0,0.3)",
+                boxShadow: "0 18px 44px rgba(0,0,0,0.32)",
                 opacity: s,
-                transform: `translateY(${interpolate(s, [0, 1], [50, float])}px) scale(${interpolate(
+                transform: `translateY(${interpolate(s, [0, 1], [46, float])}px) scale(${interpolate(
                   s,
                   [0, 1],
                   [0.9, 1],
@@ -109,43 +89,41 @@ export const FeaturesScene: React.FC = () => {
             >
               <div
                 style={{
-                  width: 74,
-                  height: 74,
-                  flexShrink: 0,
-                  borderRadius: 20,
+                  width: 62,
+                  height: 62,
+                  borderRadius: 16,
                   background: theme.brandGradient,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  fontSize: 36,
-                  boxShadow: "0 10px 26px rgba(106,92,255,0.45)",
+                  fontSize: 30,
+                  boxShadow: "0 10px 24px rgba(255,45,120,0.4)",
+                  marginBottom: 18,
                 }}
               >
                 {f.icon}
               </div>
-              <div>
-                <div
-                  style={{
-                    fontFamily: theme.fonts.heading,
-                    fontWeight: 600,
-                    fontSize: 30,
-                    color: theme.colors.text,
-                  }}
-                >
-                  {f.title}
-                </div>
-                <div
-                  style={{
-                    fontFamily: theme.fonts.body,
-                    fontWeight: 400,
-                    fontSize: 22,
-                    color: theme.colors.textDim,
-                    marginTop: 8,
-                    lineHeight: 1.45,
-                  }}
-                >
-                  {f.body}
-                </div>
+              <div
+                style={{
+                  fontFamily: theme.fonts.heading,
+                  fontWeight: 600,
+                  fontSize: vertical ? 26 : 28,
+                  color: theme.colors.text,
+                }}
+              >
+                {f.title}
+              </div>
+              <div
+                style={{
+                  fontFamily: theme.fonts.body,
+                  fontWeight: 400,
+                  fontSize: vertical ? 19 : 21,
+                  color: theme.colors.textDim,
+                  marginTop: 8,
+                  lineHeight: 1.45,
+                }}
+              >
+                {f.body}
               </div>
             </div>
           );

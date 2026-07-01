@@ -31,7 +31,7 @@ export const OutroScene: React.FC = () => {
           width: 800,
           height: 800,
           borderRadius: "50%",
-          background: theme.colors.brandA,
+          background: theme.colors.pink,
           filter: "blur(160px)",
           opacity: interpolate(
             spring({ frame, fps, config: { damping: 200 } }),
@@ -55,10 +55,10 @@ export const OutroScene: React.FC = () => {
           transform: `translateY(${cta.translateY}px)`,
         }}
       >
-        Start speaking today.
+        Your photo studio, in your pocket.
       </div>
 
-      {/* CTA button */}
+      {/* CTA button — App Store */}
       <div
         style={{
           marginTop: 40,
@@ -66,17 +66,20 @@ export const OutroScene: React.FC = () => {
           transform: `translateY(${cta.translateY}px) scale(${btnPulse})`,
           position: "relative",
           overflow: "hidden",
-          padding: "24px 56px",
+          display: "flex",
+          alignItems: "center",
+          gap: 14,
+          padding: "22px 50px",
           borderRadius: 999,
           background: theme.brandGradient,
           fontFamily: theme.fonts.heading,
           fontWeight: 600,
           fontSize: 30,
           color: "white",
-          boxShadow: "0 20px 50px rgba(106,92,255,0.55)",
+          boxShadow: "0 20px 50px rgba(255,45,120,0.5)",
         }}
       >
-        Try limba.ai free →
+        Download on the App Store
         <div
           style={{
             position: "absolute",
@@ -93,17 +96,23 @@ export const OutroScene: React.FC = () => {
 
       <div
         style={{
-          marginTop: 40,
+          marginTop: 36,
+          display: "flex",
+          alignItems: "center",
+          gap: 14,
           fontFamily: theme.fonts.body,
           fontWeight: 600,
-          fontSize: 30,
-          letterSpacing: 2,
+          fontSize: 26,
           color: theme.colors.textDim,
           opacity: domain.opacity,
           transform: `translateY(${domain.translateY}px)`,
         }}
       >
-        www.limba.ai
+        <span style={{ color: theme.colors.gold }}>★ 4.9</span>
+        <span style={{ opacity: 0.5 }}>·</span>
+        <span>loved by 2,000+ creators</span>
+        <span style={{ opacity: 0.5 }}>·</span>
+        <span style={{ color: theme.colors.text, letterSpacing: 1 }}>limba.ai</span>
       </div>
     </AbsoluteFill>
   );

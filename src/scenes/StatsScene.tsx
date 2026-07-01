@@ -6,16 +6,9 @@ import {
   spring,
   interpolate,
 } from "remotion";
-import { theme } from "../lib/theme";
+import { theme, stats } from "../lib/theme";
 import { riseIn } from "../lib/anim";
 import { useLayout } from "../lib/layout";
-
-const stats = [
-  { value: 50, suffix: "+", label: "Languages" },
-  { value: 2, suffix: "M+", label: "Learners" },
-  { value: 4.9, suffix: "★", label: "App rating", decimals: 1 },
-  { value: 15, suffix: "min", label: "A day is enough" },
-];
 
 const Counter: React.FC<{
   target: number;
@@ -31,9 +24,13 @@ const Counter: React.FC<{
     config: { damping: 200, stiffness: 60 },
   });
   const val = interpolate(s, [0, 1], [0, target]);
+  const shown =
+    decimals > 0
+      ? val.toFixed(decimals)
+      : Math.round(val).toLocaleString("en-US");
   return (
     <span>
-      {val.toFixed(decimals)}
+      {shown}
       {suffix}
     </span>
   );
@@ -61,13 +58,13 @@ export const StatsScene: React.FC = () => {
           fontSize: 26,
           letterSpacing: 4,
           textTransform: "uppercase",
-          color: theme.colors.brandC,
+          color: theme.colors.pink,
           opacity: heading.opacity,
           transform: `translateY(${heading.translateY}px)`,
           marginBottom: 20,
         }}
       >
-        Loved by learners worldwide
+        Loved by creators worldwide
       </div>
 
       <div

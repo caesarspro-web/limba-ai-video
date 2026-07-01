@@ -11,10 +11,10 @@ export const Background: React.FC<{ intensity?: number }> = ({
   const frame = useCurrentFrame();
 
   const blobs = [
-    { color: theme.colors.brandA, x: 20, y: 25, r: 40 },
-    { color: theme.colors.brandB, x: 80, y: 30, r: 46 },
-    { color: theme.colors.brandC, x: 65, y: 80, r: 38 },
-    { color: theme.colors.brandD, x: 25, y: 78, r: 34 },
+    { color: theme.colors.pink, x: 20, y: 25, r: 40 },
+    { color: theme.colors.purple, x: 80, y: 30, r: 46 },
+    { color: theme.colors.magenta, x: 65, y: 82, r: 38 },
+    { color: "#2d7bff", x: 25, y: 78, r: 30 },
   ];
 
   return (

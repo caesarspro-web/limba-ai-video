@@ -11,7 +11,7 @@ import { slide } from "@remotion/transitions/slide";
 import "./lib/fonts";
 import { Background } from "./components/Background";
 import { IntroScene } from "./scenes/IntroScene";
-import { LanguagesScene } from "./scenes/LanguagesScene";
+import { StylesScene } from "./scenes/StylesScene";
 import { AppScene } from "./scenes/AppScene";
 import { FeaturesScene } from "./scenes/FeaturesScene";
 import { StatsScene } from "./scenes/StatsScene";
@@ -57,7 +57,7 @@ export const LimbaPromoFull: React.FC = () => (
       </TransitionSeries.Sequence>
       {fadeT()}
       <TransitionSeries.Sequence durationInFrames={fullScenes.languages}>
-        <LanguagesScene />
+        <StylesScene />
       </TransitionSeries.Sequence>
       {slideT()}
       <TransitionSeries.Sequence durationInFrames={fullScenes.app}>
@@ -103,7 +103,7 @@ export const LimbaPromoShort: React.FC = () => (
       </TransitionSeries.Sequence>
       {fadeT()}
       <TransitionSeries.Sequence durationInFrames={shortScenes.languages}>
-        <LanguagesScene />
+        <StylesScene />
       </TransitionSeries.Sequence>
       {slideT()}
       <TransitionSeries.Sequence durationInFrames={shortScenes.app}>

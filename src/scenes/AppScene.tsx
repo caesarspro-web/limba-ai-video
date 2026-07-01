@@ -5,88 +5,116 @@ import {
   useVideoConfig,
   interpolate,
   spring,
-  Sequence,
 } from "remotion";
 import { theme } from "../lib/theme";
-import { Phone, ChatBubble } from "../components/Phone";
+import { Phone } from "../components/Phone";
 import { riseIn } from "../lib/anim";
 import { useLayout } from "../lib/layout";
 
-const messages = [
-  { from: "ai" as const, text: "¡Hola! ¿Listo para practicar? 🌮", sub: "Ready to practice?", at: 4 },
-  { from: "me" as const, text: "Sí, quiero pedir comida.", sub: "Yes, I want to order food.", at: 26 },
-  { from: "ai" as const, text: "¡Perfecto! Try: “Una mesa para dos, por favor.”", sub: "A table for two, please.", at: 48 },
-  { from: "me" as const, text: "Una mesa para dos, por favor 🎉", at: 78 },
-];
-
-// Animated typing indicator dots.
-const Typing: React.FC = () => {
-  const frame = useCurrentFrame();
+// A portrait placeholder that grades from a flat "before" to a cinematic
+// "after" as `p` (0→1) advances, with an AI light-sweep at the seam.
+const EditPreview: React.FC<{ p: number; sweep: number }> = ({ p, sweep }) => {
   return (
     <div
       style={{
-        alignSelf: "flex-start",
-        display: "flex",
-        gap: 6,
-        padding: "16px 20px",
-        borderRadius: 22,
-        borderBottomLeftRadius: 6,
-        background: "rgba(255,255,255,0.08)",
-        border: `1px solid ${theme.colors.cardBorder}`,
+        position: "relative",
+        width: "100%",
+        height: "100%",
+        overflow: "hidden",
+        borderRadius: 20,
       }}
     >
-      {[0, 1, 2].map((i) => (
+      {/* base portrait */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: "linear-gradient(160deg, #3a3f4a, #23262e)",
+        }}
+      />
+      {/* silhouette */}
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          bottom: "-6%",
+          transform: "translateX(-50%)",
+          fontSize: 260,
+          opacity: 0.35,
+        }}
+      >
+        🧑
+      </div>
+      {/* cinematic "after" grade, revealed by width */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: `${p * 100}%`,
+          overflow: "hidden",
+        }}
+      >
         <div
-          key={i}
           style={{
-            width: 9,
-            height: 9,
-            borderRadius: "50%",
-            background: theme.colors.textDim,
-            opacity: interpolate(
-              Math.sin(frame / 5 - i * 0.9),
-              [-1, 1],
-              [0.3, 1],
-            ),
+            position: "absolute",
+            inset: 0,
+            background:
+              "linear-gradient(160deg, rgba(255,140,60,0.35), rgba(255,45,120,0.28) 55%, rgba(120,40,200,0.4))",
+            mixBlendMode: "screen",
           }}
         />
-      ))}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            boxShadow: "inset 0 0 120px rgba(0,0,0,0.55)",
+          }}
+        />
+      </div>
+      {/* AI light sweep */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          bottom: 0,
+          left: `${sweep * 100}%`,
+          width: 6,
+          background:
+            "linear-gradient(180deg, transparent, rgba(255,255,255,0.9), transparent)",
+          boxShadow: "0 0 24px rgba(255,255,255,0.9)",
+          opacity: p > 0 && p < 1 ? 1 : 0,
+        }}
+      />
     </div>
   );
 };
 
-const AnimatedBubble: React.FC<{
-  m: (typeof messages)[number];
-}> = ({ m }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const s = spring({ frame, fps, config: { damping: 16, stiffness: 140, mass: 0.7 } });
-  return (
-    <div
-      style={{
-        transform: `translateY(${interpolate(s, [0, 1], [24, 0])}px) scale(${interpolate(
-          s,
-          [0, 1],
-          [0.9, 1],
-        )})`,
-        opacity: s,
-        display: "flex",
-        flexDirection: "column",
-      }}
-    >
-      <ChatBubble {...m} />
-    </div>
-  );
-};
+const messages = ["Make it cinematic,", "golden hour ✨"];
 
-// Scene 3 — the product itself: a phone running an AI conversation lesson.
+// Scene — AI Edit demo: type a plain-words prompt, watch the photo transform.
 export const AppScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { vertical } = useLayout();
 
   const phoneS = spring({ frame, fps, config: { damping: 18, stiffness: 90, mass: 1.1 } });
-  const heading = riseIn(frame, fps, 16, 40);
+  const heading = riseIn(frame, fps, 12, 40);
+
+  // Prompt types out, then the edit applies.
+  const full = messages.join(" ");
+  const typed = Math.floor(interpolate(frame, [20, 60], [0, full.length], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  }));
+  const promptText = full.slice(0, typed);
+  const p = interpolate(frame, [66, 100], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const sweep = interpolate(frame, [66, 100], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
   return (
     <AbsoluteFill
@@ -98,8 +126,7 @@ export const AppScene: React.FC = () => {
         padding: vertical ? "0 60px" : 0,
       }}
     >
-      {/* Copy block */}
-      <div style={{ width: vertical ? 900 : 560, textAlign: vertical ? "center" : "left" }}>
+      <div style={{ width: vertical ? 900 : 520, textAlign: vertical ? "center" : "left" }}>
         <div
           style={{
             fontFamily: theme.fonts.body,
@@ -107,12 +134,12 @@ export const AppScene: React.FC = () => {
             fontSize: 24,
             letterSpacing: 3,
             textTransform: "uppercase",
-            color: theme.colors.brandC,
+            color: theme.colors.pink,
             opacity: heading.opacity,
             transform: `translateY(${heading.translateY}px)`,
           }}
         >
-          Real conversations
+          AI Edit
         </div>
         <div
           style={{
@@ -126,7 +153,7 @@ export const AppScene: React.FC = () => {
             transform: `translateY(${heading.translateY}px)`,
           }}
         >
-          Chat with an AI tutor that never judges
+          Just say it — Limba makes it real
         </div>
         {!vertical && (
           <div
@@ -143,13 +170,12 @@ export const AppScene: React.FC = () => {
               }),
             }}
           >
-            Practice speaking from day one. Get instant corrections,
-            translations, and gentle nudges — all at your own pace.
+            Describe any change in plain words and watch your photo transform
+            instantly — no prompts to learn, no desktop.
           </div>
         )}
       </div>
 
-      {/* Phone */}
       <div
         style={{
           transform: `translateY(${interpolate(phoneS, [0, 1], [80, 0])}px) scale(${interpolate(
@@ -166,108 +192,98 @@ export const AppScene: React.FC = () => {
               height: "100%",
               display: "flex",
               flexDirection: "column",
-              padding: "70px 18px 24px",
+              padding: "64px 16px 22px",
             }}
           >
-            {/* app header */}
+            {/* header */}
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: 12,
-                paddingBottom: 16,
-                borderBottom: `1px solid ${theme.colors.cardBorder}`,
-                marginBottom: 18,
+                justifyContent: "space-between",
+                marginBottom: 14,
               }}
             >
               <div
                 style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: "50%",
-                  background: theme.brandGradient,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: 24,
+                  fontFamily: theme.fonts.heading,
+                  fontWeight: 700,
+                  fontSize: 22,
+                  color: theme.colors.text,
+                  letterSpacing: 1,
                 }}
               >
-                🦜
+                Editor
               </div>
-              <div>
-                <div
-                  style={{
-                    fontFamily: theme.fonts.heading,
-                    fontWeight: 600,
-                    fontSize: 20,
-                    color: theme.colors.text,
-                  }}
-                >
-                  Mia · Spanish tutor
-                </div>
-                <div
-                  style={{
-                    fontFamily: theme.fonts.body,
-                    fontSize: 14,
-                    color: theme.colors.good,
-                  }}
-                >
-                  ● online
-                </div>
+              <div
+                style={{
+                  padding: "6px 14px",
+                  borderRadius: 999,
+                  background: theme.brandGradient,
+                  fontFamily: theme.fonts.heading,
+                  fontWeight: 700,
+                  fontSize: 15,
+                  color: "white",
+                }}
+              >
+                PRO ✨
               </div>
             </div>
 
-            {/* chat log */}
+            {/* photo canvas */}
+            <div style={{ flex: 1, borderRadius: 20, overflow: "hidden" }}>
+              <EditPreview p={p} sweep={sweep} />
+            </div>
+
+            {/* before/after tag */}
             <div
               style={{
+                marginTop: 12,
                 display: "flex",
-                flexDirection: "column",
-                gap: 14,
-                flex: 1,
+                justifyContent: "center",
+                fontFamily: theme.fonts.body,
+                fontWeight: 600,
+                fontSize: 16,
+                color: p > 0.9 ? theme.colors.good : theme.colors.textFaint,
               }}
             >
-              {messages.map((m, i) => (
-                <Sequence key={i} from={m.at} layout="none">
-                  <AnimatedBubble m={m} />
-                </Sequence>
-              ))}
-              <Sequence from={64} durationInFrames={14} layout="none">
-                <Typing />
-              </Sequence>
+              {p > 0.9 ? "✓ Done in seconds" : p > 0 ? "Applying…" : "Original"}
             </div>
 
-            {/* input bar */}
+            {/* prompt bar */}
             <div
               style={{
-                marginTop: 14,
+                marginTop: 12,
                 display: "flex",
                 alignItems: "center",
                 gap: 10,
-                padding: "12px 16px",
+                padding: "13px 16px",
                 borderRadius: 999,
                 background: "rgba(255,255,255,0.06)",
                 border: `1px solid ${theme.colors.cardBorder}`,
                 fontFamily: theme.fonts.body,
                 fontSize: 18,
-                color: theme.colors.textFaint,
+                color: promptText ? theme.colors.text : theme.colors.textFaint,
+                minHeight: 26,
               }}
             >
-              Message Mia…
-              <div
+              {promptText || "Describe your edit…"}
+              <span
                 style={{
                   marginLeft: "auto",
-                  width: 40,
-                  height: 40,
+                  width: 38,
+                  height: 38,
+                  flexShrink: 0,
                   borderRadius: "50%",
                   background: theme.brandGradient,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  fontSize: 20,
+                  fontSize: 18,
                 }}
               >
-                🎙️
-              </div>
+                ✨
+              </span>
             </div>
           </div>
         </Phone>
