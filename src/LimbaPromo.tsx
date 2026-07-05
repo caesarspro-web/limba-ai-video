@@ -16,6 +16,12 @@ import { AppScene } from "./scenes/AppScene";
 import { FeaturesScene } from "./scenes/FeaturesScene";
 import { StatsScene } from "./scenes/StatsScene";
 import { OutroScene } from "./scenes/OutroScene";
+// New 7-scene vertical cut (matches the paid-ad brief).
+import { PickStyleScene } from "./scenes/PickStyleScene";
+import { CarouselScene } from "./scenes/CarouselScene";
+import { BeforeAfterScene } from "./scenes/BeforeAfterScene";
+import { RapidLooksScene } from "./scenes/RapidLooksScene";
+import { PackshotScene } from "./scenes/PackshotScene";
 
 const overlap = 12;
 const musicSrc = () => staticFile("audio/limba-music.mp3");
@@ -80,18 +86,28 @@ export const LimbaPromoFull: React.FC = () => (
 );
 
 // ---------------------------------------------------------------------------
-// SHORT vertical cut (15s exactly, 9:16, 5 punchy scenes). Primary deliverable.
+// SHORT vertical cut (15s exactly @30fps = 450 frames, 9:16, 7 scenes).
+// This is the PRIMARY deliverable — it follows the paid-ad brief beat for beat:
+//  1 Intro   "Your selfie. 1,500+ AI looks."
+//  2 Pick    pick a style → upload one selfie (real app flow)
+//  3 Carousel "AI photos & Reels"
+//  4 B/A     "Studio-quality results"
+//  5 Rapid   "Dozens of looks. Same you."
+//  6 Tools   "Your AI creative studio" (6 real AI tools)
+//  7 Packshot logo + "One selfie. Endless looks." + App Store
 // ---------------------------------------------------------------------------
 export const shortScenes = {
-  intro: 100,
-  languages: 90,
-  app: 126,
-  stats: 84,
-  outro: 98,
+  intro: 66,
+  pick: 74,
+  carousel: 90,
+  beforeafter: 84,
+  rapid: 62,
+  features: 66,
+  packshot: 80,
 };
-// 5 scenes → 4 transitions consume 4×overlap frames.
+// 7 scenes → 6 transitions consume 6×overlap frames.
 export const SHORT_FRAMES =
-  Object.values(shortScenes).reduce((a, b) => a + b, 0) - overlap * 4; // = 450
+  Object.values(shortScenes).reduce((a, b) => a + b, 0) - overlap * 6; // = 450
 
 export const LimbaPromoShort: React.FC = () => (
   <AbsoluteFill>
@@ -101,21 +117,29 @@ export const LimbaPromoShort: React.FC = () => (
       <TransitionSeries.Sequence durationInFrames={shortScenes.intro}>
         <IntroScene />
       </TransitionSeries.Sequence>
-      {fadeT()}
-      <TransitionSeries.Sequence durationInFrames={shortScenes.languages}>
-        <StylesScene />
+      {slideT()}
+      <TransitionSeries.Sequence durationInFrames={shortScenes.pick}>
+        <PickStyleScene />
       </TransitionSeries.Sequence>
       {slideT()}
-      <TransitionSeries.Sequence durationInFrames={shortScenes.app}>
-        <AppScene />
+      <TransitionSeries.Sequence durationInFrames={shortScenes.carousel}>
+        <CarouselScene />
       </TransitionSeries.Sequence>
       {fadeT()}
-      <TransitionSeries.Sequence durationInFrames={shortScenes.stats}>
-        <StatsScene />
+      <TransitionSeries.Sequence durationInFrames={shortScenes.beforeafter}>
+        <BeforeAfterScene />
       </TransitionSeries.Sequence>
       {fadeT()}
-      <TransitionSeries.Sequence durationInFrames={shortScenes.outro}>
-        <OutroScene />
+      <TransitionSeries.Sequence durationInFrames={shortScenes.rapid}>
+        <RapidLooksScene />
+      </TransitionSeries.Sequence>
+      {slideT()}
+      <TransitionSeries.Sequence durationInFrames={shortScenes.features}>
+        <FeaturesScene />
+      </TransitionSeries.Sequence>
+      {fadeT()}
+      <TransitionSeries.Sequence durationInFrames={shortScenes.packshot}>
+        <PackshotScene />
       </TransitionSeries.Sequence>
     </TransitionSeries>
   </AbsoluteFill>

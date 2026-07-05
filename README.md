@@ -5,23 +5,42 @@ studio app — *"One selfie. 1,500+ styles. Photos and Reels."* Built with
 [Remotion](https://remotion.dev) so every frame is generated from React — no
 video editor required.
 
-![intro frame](previews/v1-intro.png)
+![intro frame](previews/n-s1-intro.png)
 
-| | |
-|---|---|
-| ![](previews/v2-styles.png) | ![](previews/v3-app.png) |
-| ![](previews/v4-stats.png) | ![](previews/v5-outro.png) |
+| | | |
+|---|---|---|
+| ![](previews/n-s2-pick.png) | ![](previews/n-s3-carousel.png) | ![](previews/n-s4-beforeafter.png) |
+| ![](previews/n-s5-rapid.png) | ![](previews/n-s6-tools.png) | ![](previews/n-s7-packshot.png) |
 
-## Two cuts
+## Cuts
 
 | Composition id | Format | Length | File |
 |---|---|---|---|
-| `LimbaPromoVertical` | **1080×1920 (9:16)** | **15s** | `out/limba-promo-vertical.mp4` |
+| `LimbaPromoVertical` | **1080×1920 (9:16)** | **15.0s** | `out/limba-promo-vertical.mp4` |
 | `LimbaPromo` | 1920×1080 (16:9) | ~28s | `out/limba-promo.mp4` |
 
 The **vertical 15s cut is the primary deliverable** (Reels / Shorts / TikTok /
-Stories). It runs 5 punchy scenes; the landscape cut adds the AI-Tools scene.
-Both share the same responsive scene code and a synthesized background track.
+Stories). It now runs **7 punchy scenes** matching the paid-ad brief beat for
+beat (see the scene table below). The landscape cut keeps the original 6-scene
+arrangement. Both share the same responsive scene code and a synthesized
+background track.
+
+> ### Companion photoreal cut (Higgsfield)
+> This repo is the **code-driven** cut: fully deterministic, offline-renderable,
+> and safe to commit. A **companion photoreal cut** was produced with Higgsfield
+> — one AI selfie turned into identity-consistent headshot / fashion / cinematic
+> / neon / fantasy looks, animated into living-portrait clips with an ElevenLabs
+> voiceover. That cut lives in the Higgsfield workspace (its CDN is blocked from
+> this build environment, so it can't be pulled in here to composite).
+>
+> ### Dropping in real Limba assets
+> `limba.ai` and the App Store are blocked by this environment's network policy,
+> so the logo + app UI here are faithful **recreations** and the look tiles use
+> stylised gradient stand-ins (`src/components/Portrait.tsx`). To reach
+> pixel-perfect fidelity, run this project on a normal network and: drop the
+> official logo SVG/PNG into `public/` and reference it from
+> `src/components/Logo.tsx`; drop real generated portraits into `public/looks`
+> and render them with `<Img>` inside `Portrait.tsx`.
 
 ### Background music
 
@@ -30,16 +49,17 @@ soft pad + bell arpeggio with baked-in fade in/out. It's fully synthesized (no
 samples), so it's royalty-free by construction. Regenerate with
 `node scripts/make-music.mjs` (writes WAV) then re-encode to MP3.
 
-## Scenes
+## Scenes — vertical 15s cut (primary)
 
-| # | Scene | What it shows |
-|---|-------|---------------|
-| 1 | **Intro** | Swirl-logo reveal + "One selfie. 1,500+ styles." |
-| 2 | **Styles** | Animated gallery of style looks from a single photo |
-| 3 | **AI Edit** | Phone editor: type a plain-words prompt, photo transforms before→after |
-| 4 | **AI Tools** | The six real one-tap tools (Edit, Restoration, Hair, Clothes, Background, Enhancer) — *landscape cut only* |
-| 5 | **Stats** | Animated counters: 1,500+ styles · 4.9★ · 2K+ creators |
-| 6 | **Outro** | "Download on the App Store" CTA + wordmark + rating |
+| # | ~Time | Scene | On-screen text |
+|---|-------|-------|----------------|
+| 1 | 0–2s | **Intro** | "Your selfie. 1,500+ AI looks." + logo |
+| 2 | 2–4s | **Pick style / Upload** | "Pick a style" → "Upload one selfie" (real app flow) |
+| 3 | 4–7s | **Carousel** | "AI photos & Reels" — 3D deck of headshot / fashion / cinematic / neon / fantasy / Reel |
+| 4 | 7–9s | **Before / After** | "Studio-quality results" — swipe reveal, face stays recognizable |
+| 5 | 9–11s | **Rapid looks** | "Dozens of looks. Same you." — rapid same-face transformations |
+| 6 | 11–13s | **AI tools** | "Your AI creative studio" — AI Edit · Photo Restoration · Hair Editor · Change Clothes · Change Background · AI Enhancer |
+| 7 | 13–15s | **Packshot** | logo · "One selfie. Endless looks." · Download on the App Store |
 
 Scenes are stitched with fade/slide transitions over one continuous animated
 gradient background for a cohesive feel.

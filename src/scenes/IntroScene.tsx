@@ -75,7 +75,7 @@ export const IntroScene: React.FC = () => {
           padding: vertical ? "0 40px" : 0,
         }}
       >
-        One selfie.{" "}
+        Your selfie.{" "}
         <span
           style={{
             background: theme.brandGradient,
@@ -84,7 +84,7 @@ export const IntroScene: React.FC = () => {
             color: "transparent",
           }}
         >
-          1,500+ styles.
+          1,500+ AI looks.
         </span>
       </div>
 
@@ -100,7 +100,7 @@ export const IntroScene: React.FC = () => {
           transform: `translateY(${sub.translateY}px)`,
         }}
       >
-        Cinematic AI portraits &amp; Reels in seconds
+        AI photos, portraits &amp; Reels — from one photo
       </div>
     </AbsoluteFill>
   );

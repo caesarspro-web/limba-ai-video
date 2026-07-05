@@ -68,3 +68,15 @@ export const stats = [
   { value: 4.9, suffix: "★", label: "Rating", decimals: 1 },
   { value: 2, suffix: "K+", label: "Creators" },
 ];
+
+// The signature "looks" one selfie becomes — used by the carousel + the rapid
+// same-you montage. Each is a rich gradient + label standing in for a real
+// generated portrait (drop real renders into public/looks to swap them in).
+export const looks = [
+  { name: "Headshot", g: ["#243b55", "#5b7fa6"], accent: "#8fb7e0", emoji: "💼" },
+  { name: "Fashion", g: ["#3a1330", "#c23c86"], accent: "#ff8ac6", emoji: "👗" },
+  { name: "Cinematic", g: ["#12212e", "#c86a2b"], accent: "#ffb066", emoji: "🎬" },
+  { name: "Neon", g: ["#2a0a44", "#ff2d78"], accent: "#ff4fa3", emoji: "🌆" },
+  { name: "Fantasy", g: ["#1a0a3a", "#7b2ff7"], accent: "#b78bff", emoji: "✨" },
+  { name: "AI Reel", g: ["#0a1626", "#1f7ae0"], accent: "#61c0ff", emoji: "▶", reel: true },
+];

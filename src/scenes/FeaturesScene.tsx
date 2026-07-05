@@ -40,7 +40,7 @@ export const FeaturesScene: React.FC = () => {
           marginBottom: vertical ? 44 : 56,
         }}
       >
-        Powerful{" "}
+        Your{" "}
         <span
           style={{
             background: theme.brandGradient,
@@ -49,9 +49,9 @@ export const FeaturesScene: React.FC = () => {
             color: "transparent",
           }}
         >
-          one-tap
+          AI creative
         </span>{" "}
-        AI tools
+        studio
       </div>
 
       <div
@@ -64,9 +64,9 @@ export const FeaturesScene: React.FC = () => {
       >
         {tools.map((f, i) => {
           const s = spring({
-            frame: frame - 18 - i * 6,
+            frame: frame - 6 - i * 3,
             fps,
-            config: { damping: 16, stiffness: 130, mass: 0.8 },
+            config: { damping: 16, stiffness: 150, mass: 0.7 },
           });
           const float = Math.sin(frame / 30 + i) * 4;
           return (
