@@ -71,7 +71,7 @@ realistic amateur photo look, medium framing.
 Premium minimalist app advertisement END CARD. Deep midnight #0B0712 solid background.
 NO people, graphic only. Centered near top: a circular swirling ribbon logo mark, glossy
 gradient ring magenta→purple→orange→red with a white circular center. Below: lowercase
-wordmark 'limba' in lime-green #B8FF3B, tight tracking. Then bold white uppercase two lines:
+wordmark 'Limba' (ALWAYS a CAPITAL letter L, never lowercase) in lime-green #B8FF3B, tight tracking. Then bold white uppercase two lines:
 'ONE SELFIE.' / 'ENDLESS YOU.'. Near bottom a black rounded 'Download on the App Store'
 badge with a white Apple logo. Under it small muted grey: 'Photos & Reels  Free on iOS  4.9 stars'.
 Elegant Apple-style, subtle lime-green glow, clean negative space, crisp legible typography.
